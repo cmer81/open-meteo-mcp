@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Releases before 2.0.0 predate this file; see the
 [GitHub releases](https://github.com/cmer81/open-meteo-mcp/releases) for their notes.
 
+## [2.5.8] - 2026-12-06
+
+### Security
+
+- `cross-spawn` 7.0.6 → 7.1.2 (GHSA-ghv9-86vm-4v8m, GHSA-m6qr-m48x-3xhh,
+  GHSA-w3gc-668g-rf8f, critical: command and argument injection on Windows).
+  Transitive dependency of the MCP SDK, which only uses it in its stdio
+  client transport to spawn a server process; the server never imports that
+  transport, so it was not exploitable here.
+
+### Changed
+
+- `express-rate-limit` 8.7.4 → 8.7.5.
+
 ## [2.5.7] - 2026-11-23
 
 ### Security
@@ -445,6 +459,9 @@ Claude Desktop) or the Docker image, no action is required.
   it, truncation must measure the text as emitted, and `.refine()` yields a
   `ZodEffects` the SDK cannot introspect.
 
+[2.5.8]: https://github.com/cmer81/open-meteo-mcp/compare/v2.5.7...v2.5.8
+[2.5.7]: https://github.com/cmer81/open-meteo-mcp/compare/v2.5.6...v2.5.7
+[2.5.6]: https://github.com/cmer81/open-meteo-mcp/compare/v2.5.5...v2.5.6
 [2.5.5]: https://github.com/cmer81/open-meteo-mcp/compare/v2.5.4...v2.5.5
 [2.5.4]: https://github.com/cmer81/open-meteo-mcp/compare/v2.5.3...v2.5.4
 [2.5.3]: https://github.com/cmer81/open-meteo-mcp/compare/v2.5.2...v2.5.3
